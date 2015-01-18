@@ -9,17 +9,32 @@ Make sure your system's `JAVA_HOME` environment variable is set and pointing to 
 Clone the [psmtp git repository](https://github.com/Slugger/pseudosmtp) to your system.  Details on that left to github docs.
 
 ### Build
-To produce the binary deliverable, simply go to the base directory of your cloned repo and run one of the following:
+To produce the binary deliverable, simply go to the base directory of your cloned repo (where the `*.gradle` files live) and run one of the following:
 
 ```
 $ gradle
 ```
-This will produce the packaged war file suitable for deployment in your favourite J2EE container.  The war file will be located in `build/libs/`.
+This will clean, build, & test the source code before generating a war file suitable for deployment in your favourite J2EE container.  The war file will be located in `build/libs/`.
 
 ```
 $ gradle -b standalone.gradle
 ```
-This will produce the packaged zip distribution of the standalone version of psmtp.  The zip file will be located in `build/distributions/`.
+This will also clean, build, & test the source code before producing the packaged zip distribution of the standalone version of psmtp.  The zip file will be located in `build/distributions/`.
+
+### Skip unit tests
+If you're running against master and the unit tests happen to be failing (should be rare, but could happen) then you can simply append the following to either command to skip unit test execution:
+
+```
+clean war
+```
+
+```
+clean distZip
+```
+
+The first is for the war version (using `build.gradle`) and the second is for the standalone version (using `standalone.gradle`).
+
+And that's about it.  Building should be easy, not complicated. :)
 
 ---
-<sup>1</sup> Code is written with and targeted for Java 7, this is the minimum version required to build and run psmtp.  Java 8 may or may not work; no testing has been done with Java 8 at this time.
+<sup>1</sup> Code is written with and targeted for Java 7 so this is the minimum version required to build and run psmtp.  Java 8 may or may not work; no testing has been done with Java 8 at this time.
