@@ -12,3 +12,6 @@ For quick one offs, curl is a nice tool to quickly and easily fire off any kind 
 
 ### Ok, the REST API is nice, but can I not just read the messages stored from my browser?
 Not today.  I wrote psmtp to aid in automated application testing.  I write automated tests and so I do all my validation in code.  I have no need to manually inspect the email messages.  But if someone creates a ticket for it and enough people want it then I might be inclined to give it a shot.  I also accept pull requests. :)
+
+### Can I download the attachments only for a given message?
+No, not today.  I actually thought about this after I was nearly done coding v0.1.0.  Seems like this would be useful, but I happen not to need it myself at this time so it's on the back burner.  If you want to bring attention to this feature, open a ticket.  This seems like something I may add to the REST API for a v0.2.0 release (no there's no ETA for such a release).
