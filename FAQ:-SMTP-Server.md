@@ -3,7 +3,7 @@ Nope, sorry.  It's doable -- the smtp library I use does support it, but I just 
 
 If you must, start a philosophical discussion with corporate IT.  "Is an SMTP server that doesn't deliver mail really an SMTP server and subject to these suffocating restrictions?"  Something like that should kick off a lively discussion. ;)
 
-Typically you're not going to run psmtp on port 25, though it does to connections with a typical "I'm an SMTP server header" so I suspect almost any corporate scanner is going to identify it as an SMTP server so you're probably going to have to have that discussion above. :)
+Typically you're not going to run psmtp on port 25, though it does respond to connections with a typical "I'm an SMTP server header" so I suspect almost any corporate scanner is going to identify it as an SMTP server so you're probably going to have to have that discussion above. :)
 
 ### How about SMTP AUTH, you must support that?
 Nope, sorry.  Again, doable, just not on my radar at this time.  Pull requests accepted.
