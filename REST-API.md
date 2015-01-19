@@ -17,7 +17,28 @@ The API is rather small, as a matter of fact there is only one resource exposed 
 
 **All API requests must contain a query parameter `clnt`**.  This is the hostname or IP address of the host that sent the message(s) you are interested in.  This is known as the *client scope* parameter.  Only messages received from this client host are considered when filtering or downloading.  A valid message id request (`/api/messages/{id}`) that includes the wrong client scope will respond with a `404 Not Found` error even though the message is stored in psmtp's database.  You **cannot** provide more than one client scope to access the messages from multiple sources.  You **can** specify the hostname instead of an IP address, but be careful about doing this.  Using hostnames for client scope relies on the DNS resolving of your systems to be correct.  Also, if a hostname resolves to more than one IP address then there's no guarantee which address psmtp will use (it will **not** use them all since a client scope can only be one address per request).  For the most reliable results, use IP addresses instead of hostnames.
 
-### `GET /api/messages?clnt={addr}[&filters...]`
+### `GET /api/messages?clnt={addr}[&{filter1}&{filter2}...]`
+* `Successful return code: 200`
+* `Content-Type: application/json`
+* `{addr}:` The client scope (see above)
+* `{filter}:` A single constraint used to filter the list of returned messages; multiple filters can be provided in a single query ([details](https://github.com/Slugger/pseudosmtp/wiki/REST-API:-Message-Filters))
+
+Retrieve a list of all messages within the given client scope that match all given filters.  If no filters are provided then simply return a list of all messages within the given client scope.
+
+If no messages match the conditions then a `404 Not Found` error is returned otherwise the response is a JSON array of JSON objects that have the following format:
+
+```
+{
+  id: int,
+  url: string
+}
+```
+
+The `id` field is an integer and is the unique internal message id that can be retrieved via the `/api/messages/{id}` endpoint.  The `url` field is the complete URL that can be used to download the corresponding MIME message stream.
+
+At this time, no other details about the message are provided, though that could change in a future release.  In either case, these two fields will always be provided at a minimum.
+
+The format for a filter is documented in detail [here](https://github.com/Slugger/pseudosmtp/wiki/REST-API:-Message-Filters).
 
 ### `DELETE /api/messages?clnt={addr}`
 * `Successful return code: 204`
