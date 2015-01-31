@@ -1,9 +1,7 @@
 ### Prereqs
-* [Git](http://git-scm.com/downloads) client
 * [JDK 7](http://www.oracle.com/technetwork/java/javase/downloads/index.html)<sup>1</sup>
-* [Gradle 2.2.1+](http://www.gradle.org)
 
-Make sure your system's `JAVA_HOME` environment variable is set and pointing to the root of your JDK installation.  Life is also easier/nicer if the gradle executable is located on your system path.  If it's not then you may have to prefix the `gradle` command with its full path in the example commands below.
+Make sure your system's `JAVA_HOME` environment variable is set and pointing to the root of your **JDK** installation.
 
 ### Clone the repository
 Clone the [psmtp git repository](https://github.com/Slugger/pseudosmtp) to your system.  Details on that left to github docs.  Alternatively, you can just grab the latest zip/tar of the source code and use that instead -- removing the need for git in the build process.
@@ -12,12 +10,12 @@ Clone the [psmtp git repository](https://github.com/Slugger/pseudosmtp) to your 
 To produce the binary deliverable, simply go to the base directory of your cloned repo (where the `*.gradle` files live) and run one of the following:
 
 ```
-$ gradle
+$ gradlew
 ```
 This will clean, build, & test the source code before generating a war file suitable for deployment in your favourite J2EE container.  The war file will be located in `build/libs/`.
 
 ```
-$ gradle -b standalone.gradle
+$ gradlew -b standalone.gradle
 ```
 This will also clean, build, & test the source code before producing the packaged zip distribution of the standalone version of psmtp.  The zip file will be located in `build/distributions/`.
 
