@@ -1,0 +1,3 @@
+A list of things that are easier to test manually...
+
+* Test that `SHUTDOWN=TRUE` works properly
