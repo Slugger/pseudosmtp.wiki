@@ -13,7 +13,7 @@ This design allows a single psmtp instance to be used by any number of testers s
 # API Details
 All URIs in this document would need to be appended to the app's deployed context in order to construct the full URL one would request.  For example, the endpoint `/api/messages` as described here would be accessible via the URL `http://<host>:<port>/<context>/api/messages` (i.e. `http://localhost:8080/psmtp/api/messages`).
 
-The API is rather small, as a matter of fact there is only one resource exposed by the API: `messages`.  You can access a list of available messages (optionally filtered), delete all messages (within client scope), download a single message or delete a single message.
+The API is rather small, as a matter of fact there is only one resource exposed by the API, `messages`, and one subresource of messages, `attachments`.  You can access a list of available messages (optionally filtered), delete all messages (within client scope), download a single message or delete a single message.  And then you can access any attachments associated with a message.
 
 **All API requests must contain a query parameter `clnt`**.  This is the hostname or IP address of the host that sent the message(s) you are interested in.  This is known as the *client scope* parameter.  Only messages received from this client host are considered when filtering or downloading.  A valid message id request (`/api/messages/{id}`) that includes the wrong client scope will respond with a `404 Not Found` error even though the message is stored in psmtp's database.  You **cannot** provide more than one client scope to access the messages from multiple sources.  You **can** specify the hostname instead of an IP address, but be careful about doing this.  Using hostnames for client scope relies on the DNS resolving of your systems to be correct.  Also, if a hostname resolves to more than one IP address then there's no guarantee which address psmtp will use (it will **not** use them all since a client scope can only be one address per request).  For the most reliable results, use IP addresses instead of hostnames.
 
@@ -64,3 +64,28 @@ On success, the returned data is the complete MIME message binary stream suitabl
 * `{addr}:` The client scope (see above)
 
 Delete a single message identified by id and client scope.  Returns `204` (and no content) on success or `404 Not Found` if the message identified by the id and scope does not exist.
+
+### `GET /api/messages/{id}/attachments?clnt={addr}`
+* `Successful return code: 200`
+* `Content-Type: application/json`
+* `{id}:` The unique message id for the email
+* `{addr}:` The client scope (see above)
+* ***Added in v0.2.0***
+
+Return a json array of metadata about all attachments attached to this specific email message.  Each element of the array contains the following fields:
+* `id:` The *email* id this attachment belongs to
+* `fileName:` The name of the file
+* `mimeType:` The reported MIME type of the attachment
+* `size:` The size, in bytes, of the attachment (***currently always reports 0***)
+* `__url:` A direct url that can be used to download the full binary stream of the attachment
+
+
+### `GET /api/messages/{id}/attachments/{fname}?clnt={addr}`
+* `Successful return code: 200`
+* `Content-Type: application/octet-stream`
+* `{id}:` The unique message id for the email
+* `{fname}:` The name of the file attachment to download
+* `{addr}:` The client scope (see above)
+* ***Added in v0.2.0***
+
+Downloads the full, raw binary data of the given attachment for the given message.
