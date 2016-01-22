@@ -65,21 +65,6 @@ On success, the returned data is the complete MIME message binary stream suitabl
 
 Delete a single message identified by id and client scope.  Returns `204` (and no content) on success or `404 Not Found` if the message identified by the id and scope does not exist.
 
-### `GET /api/messages/{id}/attachments?clnt={addr}`
-* `Successful return code: 200`
-* `Content-Type: application/json`
-* `{id}:` The unique message id for the email
-* `{addr}:` The client scope (see above)
-* ***Added in v0.2.0***
-
-Return a json array of metadata about all attachments attached to this specific email message.  Each element of the array contains the following fields:
-* `id:` The *email* id this attachment belongs to
-* `fileName:` The name of the file
-* `mimeType:` The reported MIME type of the attachment
-* `size:` The size, in bytes, of the attachment (***currently always reports 0***)
-* `__url:` A direct url that can be used to download the full binary stream of the attachment
-
-
 ### `GET /api/messages/{id}/attachments/{fname}?clnt={addr}`
 * `Successful return code: 200`
 * `Content-Type: application/octet-stream`
