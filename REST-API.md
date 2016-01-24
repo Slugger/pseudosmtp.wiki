@@ -31,12 +31,20 @@ If no messages match the conditions then a `404 Not Found` error is returned oth
 {
   id: int,
   url: string
+  to: array
+  cc: array
+  bcc: array
+  _for: array
+  _attachments: int
+  _attachmentInfo: array
+  sent: *date*
+  from: string
 }
 ```
 
 The `id` field is an integer and is the unique internal message id that can be retrieved via the `/api/messages/{id}` endpoint.  The `url` field is the complete URL that can be used to download the corresponding MIME message stream.
 
-At this time, no other details about the message are provided, though that could change in a future release.  In either case, these two fields will always be provided at a minimum.
+The other fields are the minimum included with each message returned.  In addition, all email headers are also returned, but the specifics of the email headers depend on the content sent by the sending applcation (under test).  The fields shown above are guaranteed to be included with every email.
 
 The format for a filter is documented in detail [here](https://github.com/Slugger/pseudosmtp/wiki/REST-API:-Message-Filters).
 
