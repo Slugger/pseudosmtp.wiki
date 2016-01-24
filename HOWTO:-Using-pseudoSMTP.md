@@ -13,3 +13,10 @@ The second component to psmtp is its REST API.  All mail received by the smtp se
 All emails are stored as fully compliant MIME email messages.  When you request a complete message from the API, the response is the complete MIME message binary stream suitable for parsing and processing with your favourite MIME email library.  If you're a Java shop then that usually means using the JavaMail APIs.  The stream returned by the API is fully compliant for use with JavaMail's `MimeMessage` constructor.
 
 Details on using the REST API are documented in the REST API wiki page and the REST API FAQ.
+
+### Web Viewer
+Starting with v0.2.0, there is a basic web viewer available that displays the basic metadata of all messages stored for a given client scope.
+
+Visit `/inbox.groovy` to load the viewer.  You will be prompted for the host/IP of the client scope -- this is the host that is sending the email to psmtp (i.e. your application under test).
+
+Again, this is a very basic viewer with minimal functionality.  It was created out of a need to not want to try and manually parse raw json while debugging issues.  If you need additional features, please open tickets.
